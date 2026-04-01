@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarium — Digital Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================== LOGIN PAGE ======================== -->
+<div id="loginContainer" class="login-page">
+    <div class="login-split">
+
+        <!-- Left Panel: Branding -->
+        <div class="login-brand-panel">
+            <div class="brand-content">
+                <div class="brand-logo">📚</div>
+                <h1 class="brand-name">Librarium</h1>
+                <p class="brand-tagline">A Digital Library Book Tracking<br>& Management System</p>
+                <div class="brand-features">
+                    <div class="feat-item"><span class="feat-dot">✦</span> Manage your entire collection</div>
+                    <div class="feat-item"><span class="feat-dot">✦</span> Instant fuzzy search</div>
+                    <div class="feat-item"><span class="feat-dot">✦</span> Role-based access control</div>
+                    <div class="feat-item"><span class="feat-dot">✦</span> Beautiful, clean interface</div>
+                </div>
+                <div class="shelf-art">
+                    <div class="shelf-row">
+                        <div class="sbook" style="height:70px;background:#8b2020;width:22px;"></div>
+                        <div class="sbook" style="height:52px;background:#2d5a3d;width:16px;"></div>
+                        <div class="sbook" style="height:80px;background:#c8882a;width:24px;"></div>
+                        <div class="sbook" style="height:58px;background:#1e2d50;width:18px;"></div>
+                        <div class="sbook" style="height:74px;background:#6b4226;width:20px;"></div>
+                        <div class="sbook" style="height:48px;background:#5a2d82;width:14px;"></div>
+                        <div class="sbook" style="height:82px;background:#c8882a;width:26px;"></div>
+                        <div class="sbook" style="height:60px;background:#8b2020;width:18px;"></div>
+                        <div class="sbook" style="height:75px;background:#1e2d50;width:22px;"></div>
+                        <div class="sbook" style="height:50px;background:#2d5a3d;width:16px;"></div>
+                        <div class="sbook" style="height:68px;background:#6b4226;width:20px;"></div>
+                        <div class="sbook" style="height:55px;background:#5a2d82;width:18px;"></div>
+                    </div>
+                    <div class="shelf-base"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="login-form-panel">
+            <div class="login-box">
+                <h2 class="login-title">Welcome back</h2>
+                <p class="login-sub">Sign in to access the library system</p>
+
+                <div class="role-tabs">
+                    <button class="role-tab active" data-role="admin">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        Admin Login
+                    </button>
+                    <button class="role-tab" data-role="customer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        Guest Browse
+                    </button>
+                </div>
+
+                <!-- Admin Login -->
+                <div id="adminLoginSection">
+                    <form id="authForm">
+                        <div class="field-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="Enter your username" autocomplete="username" />
+                        </div>
+                        <div class="field-group">
+                            <label for="password">Password</label>
+                            <div class="pass-wrap">
+                                <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+                                <button type="button" class="pass-toggle" id="togglePass" title="Show/hide">👁</button>
+                            </div>
+                        </div>
+                        <div id="loginError" class="login-error" style="display:none;"></div>
+                        <button type="submit" class="btn-signin" id="loginBtn">
+                            <span>Sign In</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                    <p class="login-hint">Default: <strong>admin</strong> / <strong>admin123</strong></p>
+                </div>
+
+                <!-- Guest Login -->
+                <div id="guestLoginSection" style="display:none;">
+                    <div class="guest-info">
+                        <div class="guest-icon">🔍</div>
+                        <p>Browse and search the full library catalog without logging in.</p>
+                    </div>
+                    <button id="customerBtn" class="btn-signin">
+                        <span>Continue as Guest</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div id="backendStatus" class="status-pill offline">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting to backend...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== MAIN APP ======================== -->
+<div id="appContainer" class="app-page" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span>📚</span>
+            <span class="sidebar-brand">Librarium</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-section="search">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span>Search Books</span>
+            </button>
+            <button class="nav-item admin-only" data-section="add" style="display:none;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add Book</span>
+            </button>
+            <button class="nav-item admin-only" data-section="manage" style="display:none;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>Manage Books</span>
+            </button>
+            <button class="nav-item admin-only" data-section="debug" style="display:none;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/></svg>
+                <span>Debug Tools</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">A</div>
+                <div class="user-info-text">
+                    <span class="user-name-text" id="sidebarName">Admin</span>
+                    <span class="user-role-text" id="sidebarRole">Administrator</span>
+                </div>
+            </div>
+            <button class="btn-logout" id="logoutBtn" title="Logout">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile top bar -->
+    <header class="mobile-topbar">
+        <button class="hamburger" id="menuToggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <span class="mobile-brand">📚 Librarium</span>
+        <button class="btn-logout-mobile" id="logoutBtnMobile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+    </header>
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ===== SEARCH SECTION ===== -->
+        <section id="searchSection" class="content-section active">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Search the Library</h2>
+                    <p class="section-sub">Find any book by title or author — supports typo-tolerant search</p>
+                </div>
+            </div>
+
+            <div class="search-bar-wrap">
+                <svg class="search-bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="searchQuery" class="search-input" placeholder="Search by title or author..." />
+                <button class="btn-search" id="searchBtn">Search</button>
+            </div>
+
+            <div class="category-chips">
+                <span class="chips-label">Quick search:</span>
+                <button class="chip" data-q="fiction">Fiction</button>
+                <button class="chip" data-q="science">Science</button>
+                <button class="chip" data-q="history">History</button>
+                <button class="chip" data-q="technology">Technology</button>
+                <button class="chip" data-q="philosophy">Philosophy</button>
+                <button class="chip" data-q="math">Mathematics</button>
+                <button class="chip" data-q="biography">Biography</button>
+            </div>
+
+            <div id="searchResult" class="search-result-area"></div>
+        </section>
+
+        <!-- ===== ADD BOOK SECTION ===== -->
+        <section id="addSection" class="content-section" style="display:none;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Add New Book</h2>
+                    <p class="section-sub">Manually enter book details to add to the library catalog</p>
+                </div>
+            </div>
+
+            <div class="add-book-layout">
+
+                <!-- Live Preview Card -->
+                <div class="preview-panel">
+                    <p class="preview-label">Live Preview</p>
+                    <div class="preview-card">
+                        <div class="preview-cover" id="previewCover">
+                            <div class="cover-placeholder-inner">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                <span>Cover Preview</span>
+                            </div>
+                        </div>
+                        <div class="preview-info">
+                            <div class="preview-title" id="previewTitle">Book Title</div>
+                            <div class="preview-author" id="previewAuthor">Author Name</div>
+                            <div class="preview-tags">
+                                <span class="preview-tag qty" id="previewQty">Qty: —</span>
+                                <span class="preview-tag shelf" id="previewShelf">Shelf: —</span>
+                            </div>
+                            <div class="preview-genre" id="previewGenre"></div>
+                        </div>
+                    </div>
+                    <div class="preview-tip">
+                        💡 Tip: Use Open Library for free cover images:<br>
+                        <code>https://covers.openlibrary.org/b/isbn/ISBN-L.jpg</code>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="form-panel">
+                    <form id="manualBookForm">
+                        <div class="form-grid">
+                            <div class="field-group full">
+                                <label>Book Title <span class="req">*</span></label>
+                                <input type="text" id="manualTitle" placeholder="e.g. The Great Gatsby" required minlength="2" />
+                            </div>
+                            <div class="field-group full">
+                                <label>Author <span class="req">*</span></label>
+                                <input type="text" id="manualAuthor" placeholder="e.g. F. Scott Fitzgerald" required minlength="2" />
+                            </div>
+                            <div class="field-group">
+                                <label>Quantity <span class="req">*</span></label>
+                                <input type="number" id="manualQuantity" placeholder="1" min="1" value="1" required />
+                            </div>
+                            <div class="field-group">
+                                <label>Shelf Location <span class="req">*</span></label>
+                                <input type="text" id="manualShelf" placeholder="e.g. A1, B3" required />
+                            </div>
+                            <div class="field-group full">
+                                <label>Genre <span class="opt">(optional)</span></label>
+                                <select id="manualGenre">
+                                    <option value="">Select genre...</option>
+                                    <option>Fiction</option>
+                                    <option>Non-Fiction</option>
+                                    <option>Science</option>
+                                    <option>Technology</option>
+                                    <option>History</option>
+                                    <option>Philosophy</option>
+                                    <option>Mathematics</option>
+                                    <option>Biography</option>
+                                    <option>Self-Help</option>
+                                    <option>Mystery</option>
+                                    <option>Fantasy</option>
+                                    <option>Romance</option>
+                                    <option>Children</option>
+                                    <option>Reference</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="field-group full">
+                                <label>Book Cover Image URL <span class="opt">(optional)</span></label>
+                                <input type="url" id="manualCoverUrl" placeholder="https://covers.openlibrary.org/b/isbn/..." />
+                                <small class="hint">Paste a URL to show a real book cover image in search results</small>
+                            </div>
+                            <div class="field-group full">
+                                <label>Short Description <span class="opt">(optional)</span></label>
+                                <textarea id="manualDesc" rows="3" placeholder="Brief description of the book..."></textarea>
+                            </div>
+                        </div>
+
+                        <div id="manualBookResult" class="result-area"></div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="clearFormBtn">Clear Form</button>
+                            <button type="submit" class="btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                                Add to Library
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MANAGE BOOKS SECTION ===== -->
+        <section id="manageSection" class="content-section" style="display:none;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Manage Books</h2>
+                    <p class="section-sub">View, search, and edit the entire library catalog</p>
+                </div>
+                <button class="btn-primary" id="loadBooksBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                    Load / Refresh
+                </button>
+            </div>
+
+            <div id="manageBooksResult" class="result-area" style="margin-bottom:1rem;"></div>
+
+            <div id="booksList" style="display:none;">
+                <div class="table-search-bar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" id="manageFilter" placeholder="Filter books by title, author or shelf..." />
+                </div>
+                <div class="table-wrap">
+                    <div id="booksTable"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DEBUG SECTION ===== -->
+        <section id="debugSection" class="content-section" style="display:none;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Debug Tools</h2>
+                    <p class="section-sub">Administrative utilities for system management</p>
+                </div>
+            </div>
+            <div class="debug-grid">
+                <div class="debug-card">
+                    <div class="debug-icon">📊</div>
+                    <h3>All Books</h3>
+                    <p>View every book stored in the database.</p>
+                    <button class="btn-secondary" id="debugBtn">View All Books</button>
+                </div>
+                <div class="debug-card">
+                    <div class="debug-icon">👥</div>
+                    <h3>Users</h3>
+                    <p>List all registered users and their roles.</p>
+                    <button class="btn-secondary" id="listUsersBtn">List Users</button>
+                </div>
+                <div class="debug-card danger-card">
+                    <div class="debug-icon">⚠️</div>
+                    <h3>Reset Database</h3>
+                    <p>Delete ALL books from database. Cannot be undone.</p>
+                    <button class="btn-danger" id="resetDbBtn">Reset Database</button>
+                </div>
+            </div>
+            <div id="debugResult" class="debug-result"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ===== EDIT MODAL ===== -->
+<div id="editModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Edit Book</h3>
+            <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="field-group full">
+                    <label>Title</label>
+                    <input type="text" id="editTitle" />
+                </div>
+                <div class="field-group full">
+                    <label>Author</label>
+                    <input type="text" id="editAuthor" />
+                </div>
+                <div class="field-group">
+                    <label>Quantity</label>
+                    <input type="number" id="editQuantity" min="1" />
+                </div>
+                <div class="field-group">
+                    <label>Shelf Location</label>
+                    <input type="text" id="editShelf" />
+                </div>
+            </div>
+            <div id="editModalResult" class="result-area" style="margin-top:1rem;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" id="modalCancelBtn">Cancel</button>
+            <button class="btn-primary" id="modalSaveBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

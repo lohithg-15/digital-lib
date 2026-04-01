@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# Database (auto-created on startup)
+*.db
+
+# Uploads folder
+BACKEND/uploads/
+
+# Node modules
+node_modules/
+npm-debug.log
